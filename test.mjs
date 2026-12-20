@@ -47,6 +47,7 @@ for(const id of ['#wire','#spin']){
 await page.click('#reset');
 const blender='static/blender/Inquisitor_portrait.glb';
 const garithos='static/garithos/Inquisitor_Garithos_portrait.glb';
+const garithosDaz='static/garithos-daz/Inquisitor_Garithos_Daz_portrait.glb';
 await page.setViewportSize({width:1120,height:820});
 if(fs.existsSync(garithos)){
  await page.click('#garithos');
@@ -59,12 +60,19 @@ if(fs.existsSync(garithos)){
  await page.waitForTimeout(200);
  await page.screenshot({path:'portrait-garithos-talk.png'});
 }
-const sources=['mdx',...(fs.existsSync(blender)?['blender']:[]),...(fs.existsSync(garithos)?['garithos']:[])];
+if(fs.existsSync(garithosDaz)){
+ await page.click('#garithos-daz');
+ await page.waitForFunction(()=>document.querySelector('#clip').value==='Portrait 1'&&document.querySelector('h1').textContent==='Inquisitor Garithos (Daz)');
+ await page.waitForTimeout(300);
+ await page.screenshot({path:'portrait-garithos-daz.png'});
+ await exercise(2,garithosDaz);
+}
+const sources=['mdx',...(fs.existsSync(blender)?['blender']:[]),...(fs.existsSync(garithos)?['garithos']:[]),...(fs.existsSync(garithosDaz)?['garithos-daz']:[])];
 for(const source of sources){
  await page.goto(baseURL+'/?portrait='+source);
  await page.waitForFunction(()=>document.querySelector('#clip').value==='Portrait 1');
  await page.click('#play');
- assert.equal(await page.getAttribute(source==='garithos'?'#garithos':'#portrait','aria-pressed'),'true');
+ assert.equal(await page.getAttribute(source==='garithos-daz'?'#garithos-daz':source==='garithos'?'#garithos':'#portrait','aria-pressed'),'true');
  if(fs.existsSync('assets/source/portrait-textures')){
   assert.equal(await page.locator('#stage').evaluate(el=>el.classList.contains('portrait-bg')),true);
  }

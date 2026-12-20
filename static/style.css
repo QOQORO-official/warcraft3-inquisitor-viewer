@@ -9,7 +9,7 @@ header{position:fixed;top:30px;left:36px;right:36px;justify-content:space-betwee
 header>*{pointer-events:auto}
 .identity{gap:16px}
 img{width:58px;height:58px;border-radius:12px;border:1px solid var(--gold);box-shadow:0 3px 20px #0005}
-h1{font:normal clamp(22px,2.25vw,34px)/1.1 Georgia,serif;letter-spacing:.01em;margin:0}
+h1{font:normal clamp(19px,1.95vw,32px)/1.1 Georgia,serif;letter-spacing:.01em;margin:0}
 .by{font-size:12px;color:#b3c2ca;margin-top:5px;letter-spacing:.04em}
 .by span{font-size:10px;color:var(--gold);margin:0 5px}
 nav,.download,footer,#tools{background:var(--panel);border:1px solid var(--edge);border-radius:14px;box-shadow:0 12px 30px #0002;backdrop-filter:blur(12px)}
@@ -18,7 +18,7 @@ button,a,select{background:none;color:#c9d1d6;border:none;text-decoration:none;f
 button{width:40px;height:40px;justify-content:center;border-radius:9px}
 button:hover,a:hover,select:hover{background:#ffffff10;color:white}
 button[aria-pressed=true]{background:#eac18020;color:var(--gold)}
-nav button{height:34px;width:90px}
+nav button{height:34px;width:auto;min-width:90px;padding:0 13px;white-space:nowrap}
 nav button[aria-pressed=true]{color:#211a12;background:var(--gold)}
 .download{padding:0 15px;height:42px;gap:10px;color:var(--gold);font-size:13px;letter-spacing:.06em}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +45,7 @@ output{font:12px Consolas,monospace;color:#c9d3da}
  .identity{gap:10px}img{width:43px;height:43px}h1{font-size:26px}.by{font-size:10px}
  #tools{right:10px;padding:3px;gap:2px}button{width:34px;height:34px}
  footer{width:calc(100% - 24px);padding:10px;gap:8px;bottom:14px}
- nav button{width:70px;height:30px;font-size:13px}
+ nav button{width:auto;min-width:66px;padding:0 8px;height:30px;font-size:12px}
 }
 @media(max-width:860px){
  nav{position:fixed;top:76px}

@@ -113,9 +113,10 @@ function timeline(){
 }
 const portraitSource=new URLSearchParams(location.search).get('portrait');
 async function load(variant){
- const id=++serial,isPortrait=variant!=='body',isGarithos=variant==='garithos';
- const blender=isGarithos||(isPortrait&&portraitSource==='blender');
- const path=isGarithos?'/static/garithos/Inquisitor_Garithos_portrait.glb':
+ const id=++serial,isPortrait=variant!=='body',isGarithos=variant==='garithos',isGarithosDaz=variant==='garithos-daz';
+ const blender=isGarithos||isGarithosDaz||(isPortrait&&portraitSource==='blender');
+ const path=isGarithosDaz?'/static/garithos-daz/Inquisitor_Garithos_Daz_portrait.glb':
+  isGarithos?'/static/garithos/Inquisitor_Garithos_portrait.glb':
   blender?'/static/blender/Inquisitor_portrait.glb':
   isPortrait?'/static/Inquisitor_portrait.glb':'/static/Inquisitor.glb';
  status.hidden=false;
@@ -145,13 +146,15 @@ async function load(variant){
   mixer=new T.AnimationMixer(model.scene);
   clip.replaceChildren(...model.animations.map(a=>new Option(a.name,a.name)));
   clip.value=portrait?'Portrait 1':'Stand 1';
-  $('h1').textContent=isGarithos?'Inquisitor Garithos':'Inquisitor';
-  document.title=(isGarithos?'Inquisitor Garithos':'Inquisitor')+' · Warcraft III';
+  const titleText=isGarithosDaz?'Inquisitor Garithos (Daz)':isGarithos?'Inquisitor Garithos':'Inquisitor';
+  $('h1').textContent=titleText;
+  document.title=titleText+' · Warcraft III';
   $('#body').setAttribute('aria-pressed',variant==='body');
   $('#portrait').setAttribute('aria-pressed',variant==='portrait');
   $('#garithos').setAttribute('aria-pressed',isGarithos);
+  $('#garithos-daz').setAttribute('aria-pressed',isGarithosDaz);
   $('.download').href=path;
-  $('.download').title=isGarithos?'Download Inquisitor Garithos GLB':blender?'Download Blender portrait GLB':'Download GLB';
+  $('.download').title=isGarithosDaz?'Download Inquisitor Garithos (Daz) GLB':isGarithos?'Download Inquisitor Garithos GLB':blender?'Download Blender portrait GLB':'Download GLB';
   selectClip();focus();
   $('footer').hidden=false;status.hidden=true;
  }catch(error){
@@ -176,6 +179,7 @@ slider.oninput=()=>{
 $('#body').onclick=()=>load('body');
 $('#portrait').onclick=()=>load('portrait');
 $('#garithos').onclick=()=>load('garithos');
+$('#garithos-daz').onclick=()=>load('garithos-daz');
 $('#reset').onclick=focus;
 $('#spin').onclick=e=>e.currentTarget.setAttribute('aria-pressed',orbit.autoRotate=!orbit.autoRotate);
 $('#wire').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',wire=!wire);if(action)timeline()};
@@ -186,7 +190,7 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyR')focus();
  if(e.code==='KeyF')$('#full').click();
 });
-load(portraitSource==='garithos'?'garithos':(portraitSource==='blender'||portraitSource==='mdx')?'portrait':'body');
+load((portraitSource==='garithos-daz'||portraitSource==='daz')?'garithos-daz':portraitSource==='garithos'?'garithos':(portraitSource==='blender'||portraitSource==='mdx')?'portrait':'body');
 let last=performance.now();
 renderer.setAnimationLoop(now=>{
  const dt=Math.min(.1,(now-last)*.001);last=now;

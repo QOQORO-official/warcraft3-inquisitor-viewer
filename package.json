@@ -1,0 +1,20 @@
+{
+  "name": "inquisitor-viewer",
+  "version": "1.0.0",
+  "description": "Local Three.js viewer for ZoomMan's Inquisitor",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node convert.mjs",
+    "start": "python app.py"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.1",
+    "war3-model": "^4.0.1"
+  }
+}
